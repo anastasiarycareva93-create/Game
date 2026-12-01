@@ -1,10 +1,12 @@
 using UnityEngine;
 using UnityEngine.EventSystems;
+using UnityEngine.InputSystem;
 
 public class Card : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndDragHandler
 {
 public string cardText;
 public Vector3 startPosition;
+
 private CanvasGroup canvasGroup;
 
 void Start()
@@ -25,7 +27,8 @@ startPosition = transform.position;
 
 public void OnDrag(PointerEventData eventData)
 {
-transform.position = Input.mousePosition;
+Vector3 mousePos = Mouse.current.position.ReadValue();
+transform.position = mousePos;
 }
 
 public void OnEndDrag(PointerEventData eventData)
