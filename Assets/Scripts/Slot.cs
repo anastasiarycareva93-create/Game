@@ -3,13 +3,11 @@ using UnityEngine.EventSystems;
 
 public class Slot : MonoBehaviour, IDropHandler
 {
-public Card currentCard; 
+public Card currentCard;
 
 public void OnDrop(PointerEventData eventData)
 {
-
 Card droppedCard = eventData.pointerDrag.GetComponent<Card>();
-
 
 if (droppedCard != null)
 {
@@ -20,7 +18,7 @@ currentCard.transform.position = currentCard.startPosition;
 
 currentCard = droppedCard;
 
-droppedCard.transform.position = transform.position;
+droppedCard.GetComponent<RectTransform>().position = GetComponent<RectTransform>().position;
 }
 }
 }
