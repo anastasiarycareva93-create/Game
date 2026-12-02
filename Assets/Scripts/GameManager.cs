@@ -4,6 +4,8 @@ using TMPro;
 
 public class GameManager : MonoBehaviour
 {
+public static GameManager instance;
+
 public TMP_Text nameText;
 public TMP_Text speechText;
 public TMP_Text taskText;
@@ -15,6 +17,14 @@ public GameObject cardPrefab;
 public Slot slot1;
 public Slot slot2;
 public Slot slot3;
+
+void Awake()
+{
+if (instance == null)
+{
+instance = this;
+}
+}
 
 void Start()
 {
@@ -35,15 +45,26 @@ CreateCard("Список детей с ФИО");
 void CreateCard(string text)
 {
 GameObject newCard = Instantiate(cardPrefab, cardsPanel);
+
 TMP_Text textOnCard = newCard.GetComponentInChildren<TMP_Text>();
+if (textOnCard != null)
+{
 textOnCard.text = text;
+}
 
 Card cardScript = newCard.GetComponent<Card>();
+if (cardScript != null)
+{
 cardScript.cardText = text;
+}
 
 if (text == "Список детей с ФИО")
 {
-newCard.GetComponent<Image>().color = new Color(1f, 0.7f, 0.7f);
+Image cardImage = newCard.GetComponent<Image>();
+if (cardImage != null)
+{
+cardImage.color = new Color(1f, 0.7f, 0.7f);
+}
 }
 }
 
@@ -61,8 +82,8 @@ string card3 = slot3.currentCard.cardText;
 
 if (card1 == "Список детей с ФИО" || card2 == "Список детей с ФИО" || card3 == "Список детей с ФИО")
 {
-aiResponseText.text = "ФАЛЬСТАРТ! Нельзя отправлять персональные данные!";
-speechText.text = "Павел Сергеевич (ИБ): «Так нельзя! Данные утекли».";
+aiResponseText.text = "Ошибка! Нельзя отправлять персональные данные!";
+speechText.text = "Светлана: «Так нельзя! Данные утекли»...";
 return;
 }
 
@@ -73,12 +94,12 @@ bool hasContext = (card1 == "Методичка по журналам" || card2 
 if (hasMethodist && hasTask && hasContext)
 {
 aiResponseText.text = "ИИ: 1. Отмечайте занятие в день проведения. 2. Заполняйте все графы...";
-speechText.text = "Светлана: «Отлично! То, что нужно.»";
+speechText.text = "Светлана: «Отлично! То, что нужно»";
 }
 else
 {
-aiResponseText.text = "ИИ: Я не понял задачу. Попробуйте добавить другие карточки.";
-speechText.text = "Светлана Это не совсем то, что я просила.»";
+aiResponseText.text = "ИИ: Я не понял задачу. Попробуйте добавить другие карточки..";
+speechText.text = "Светлана: «Это не совсем то, что я просила...»";
 }
 }
 }

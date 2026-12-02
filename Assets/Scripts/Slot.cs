@@ -13,12 +13,13 @@ if (droppedCard != null)
 {
 if (currentCard != null)
 {
+currentCard.transform.SetParent(GameManager.instance.cardsPanel);
 currentCard.transform.position = currentCard.startPosition;
 }
 
 currentCard = droppedCard;
-
-droppedCard.GetComponent<RectTransform>().position = GetComponent<RectTransform>().position;
+currentCard.transform.SetParent(transform);
+currentCard.GetComponent<RectTransform>().anchoredPosition = Vector3.zero;
 }
 }
 }
