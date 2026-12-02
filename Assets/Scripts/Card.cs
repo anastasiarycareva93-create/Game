@@ -10,6 +10,8 @@ private CanvasGroup canvasGroup;
 private RectTransform rectTransform;
 private Canvas canvas;
 
+private RectTransform cardRect;
+
 void Start()
 {
 canvasGroup = GetComponent<CanvasGroup>();
@@ -21,6 +23,7 @@ canvasGroup = gameObject.AddComponent<CanvasGroup>();
 rectTransform = GetComponent<RectTransform>();
 canvas = GetComponentInParent<Canvas>();
 startPosition = transform.position;
+cardRect = transform.parent.GetComponent<RectTransform>();
 }
 
 public void OnBeginDrag(PointerEventData eventData)
@@ -37,12 +40,12 @@ Vector2 localPoint;
 float scaleFactor = canvas.scaleFactor;
 
 RectTransformUtility.ScreenPointToLocalPointInRectangle(
-canvas.GetComponent<RectTransform>(),
+cardRect,
 eventData.position,
 canvas.worldCamera,
 out localPoint);
 
-rectTransform.localPosition = localPoint / scaleFactor;
+rectTransform.localPosition = localPoint;
 }
 
 public void OnEndDrag(PointerEventData eventData)

@@ -1,10 +1,10 @@
 fileFormatVersion: 2
-guid: 805805c5882f2f24780030c8d0a0b27a
+guid: d76b4bd9b68d4a343a2f7c4af8f15ae7
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: 7590023156470961252
-    second: "\u0411\u0435\u0437 \u043D\u0430\u0437\u0432\u0430\u043D\u0438\u044F398_20261117233350 (1)_0"
+      213: 4570853207684256852
+    second: "\u0411\u0435\u0437 \u043D\u0430\u0437\u0432\u0430\u043D\u0438\u044F398_20261202184703_0"
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -115,13 +115,13 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: "\u0411\u0435\u0437 \u043D\u0430\u0437\u0432\u0430\u043D\u0438\u044F398_20261117233350 (1)_0"
+      name: "\u0411\u0435\u0437 \u043D\u0430\u0437\u0432\u0430\u043D\u0438\u044F398_20261202184703_0"
       rect:
         serializedVersion: 2
-        x: 0
-        y: 0
-        width: 875
-        height: 500
+        x: 215
+        y: 141
+        width: 223
+        height: 84
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -130,8 +130,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 464d07ed8dd255960800000000000000
-      internalID: 7590023156470961252
+      spriteID: 454997466ceee6f30800000000000000
+      internalID: 4570853207684256852
       vertices: []
       indices: 
       edges: []
@@ -150,7 +150,7 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      "\u0411\u0435\u0437 \u043D\u0430\u0437\u0432\u0430\u043D\u0438\u044F398_20261117233350 (1)_0": 7590023156470961252
+      "\u0411\u0435\u0437 \u043D\u0430\u0437\u0432\u0430\u043D\u0438\u044F398_20261202184703_0": 4570853207684256852
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 
