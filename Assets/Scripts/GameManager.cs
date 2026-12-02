@@ -58,14 +58,6 @@ if (cardScript != null)
 cardScript.cardText = text;
 }
 
-if (text == "Список детей с ФИО")
-{
-Image cardImage = newCard.GetComponent<Image>();
-if (cardImage != null)
-{
-cardImage.color = new Color(1f, 0.7f, 0.7f);
-}
-}
 }
 
 public void OnSubmitButton()
