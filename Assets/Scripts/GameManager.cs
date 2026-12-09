@@ -12,13 +12,19 @@ public TMP_Text speechText;
 public TMP_Text taskText;
 public TMP_Text aiResponseText;
 
-[Header("Картинки персонажей")]
+[Header("Картинки персонажей (перетащи сюда свои спрайты)")]
 public Image characterImage;
 public Sprite galochkinaSprite;
 public Sprite raspisanovnaSprite;
 public Sprite anketinaSprite;
 public Sprite debetovaSprite;
 public Sprite laikovaSprite;
+public Sprite spravkinSprite;
+public Sprite vydohovaSprite;
+public Sprite stateikinSprite;
+public Sprite zachetovSprite;
+public Sprite finishevaSprite;
+public Sprite porogovSprite;
 
 [Header("Карточки и Слоты")]
 public Transform cardsPanel;
@@ -29,22 +35,40 @@ public Slot slot3;
 
 [Header("Панель перехода на новый уровень")]
 public GameObject levelCompletePanel;
-public Button nextLevelButton;
 
 private int currentLevel = 1;
 private int currentOrder = 0;
 
-private string[][] correctAnswersLevel1 = new string[][]
+private string[][] answersLevel1 = new string[][]
 {
 new string[] { "Методист", "Перескажи рекомендацию", "Методичка по журналам" },
 new string[] { "Организатор УТП", "Сведи расписание", "9 групп, 2 спортооружения" }
 };
 
-private string[][] correctAnswersLevel2 = new string[][]
+private string[][] answersLevel2 = new string[][]
 {
 new string[] { "Кадровик", "Составь график отпусков", "15 тренеров, лето" },
 new string[] { "Экономист", "Напиши письмо", "Задержка оплаты" },
 new string[] { "PR-специалист", "Напиши пост", "Победа на соревнованиях" }
+};
+
+private string[][] answersLevel3 = new string[][]
+{
+new string[] { "Врач", "Напиши памятку", "Соревнования по плаванию" },
+new string[] { "Психолог", "Напиши текст беседы", "Группа 14-16 лет" }
+};
+
+private string[][] answersLevel4 = new string[][]
+{
+new string[] { "Юрисконсульт", "Составь проект договора", "Поставка питания" },
+new string[] { "Специалист по спортподготовке", "Сравни с нормативами", "Результаты КПН" }
+};
+
+private string[][] answersLevel5 = new string[][]
+{
+new string[] { "Консультант по ИИ", "Предложи 3 проекта", "Задачи: журналы, меддопуски" },
+new string[] { "Тренер по гребле", "Составь план тренировок", "Группа 12-14 лет" },
+new string[] { "Спичрайтер", "Напиши приветствие на 2 мин", "Первенство, 120 участников" }
 };
 
 void Awake()
@@ -83,6 +107,22 @@ if (orderIndex == 0) SetAnketina();
 else if (orderIndex == 1) SetDebetova();
 else if (orderIndex == 2) SetLaikova();
 }
+else if (levelIndex == 3)
+{
+if (orderIndex == 0) SetSpravkin();
+else if (orderIndex == 1) SetVydohova();
+}
+else if (levelIndex == 4)
+{
+if (orderIndex == 0) SetStateikin();
+else if (orderIndex == 1) SetZachetov();
+}
+else if (levelIndex == 5)
+{
+if (orderIndex == 0) SetFinisheva1();
+else if (orderIndex == 1) SetPorogov();
+else if (orderIndex == 2) SetFinisheva2();
+}
 else
 {
 SetEndScreen();
@@ -92,10 +132,9 @@ SetEndScreen();
 void SetGalochkina()
 {
 nameText.text = "Галочкина";
-speechText.text = "«Перескажите эту методичку тренерам простым языком»";
+speechText.text = "«Перескажите эту методичку тренерам простым языком, а то они у меня ничего не понимают...»";
 taskText.text = "Задача: Перескажи рекомендацию";
 if (characterImage != null && galochkinaSprite != null) characterImage.sprite = galochkinaSprite;
-
 CreateCard("Методист"); CreateCard("Перескажи рекомендацию"); CreateCard("Методичка по журналам");
 CreateCard("Пират"); CreateCard("Найди ошибку"); CreateCard("Список детей с ФИО");
 }
@@ -103,10 +142,9 @@ CreateCard("Пират"); CreateCard("Найди ошибку"); CreateCard("С�
 void SetRaspisanovna()
 {
 nameText.text = "Расписанова";
-speechText.text = "«Сделайте сводное расписание отдела на неделю»";
+speechText.text = "«Сделайте сводное расписание отдела на неделю! У меня уже голова кругом от этих графиков...»";
 taskText.text = "Задача: Сведи расписание";
 if (characterImage != null && raspisanovnaSprite != null) characterImage.sprite = raspisanovnaSprite;
-
 CreateCard("Организатор УТП"); CreateCard("Сведи расписание"); CreateCard("9 групп, 2 спортооружения");
 CreateCard("Повар"); CreateCard("Нарисуй картинку"); CreateCard("Телефоны тренеров");
 }
@@ -114,10 +152,9 @@ CreateCard("Повар"); CreateCard("Нарисуй картинку"); CreateC
 void SetAnketina()
 {
 nameText.text = "Анкетина";
-speechText.text = "«Составьте график отпусков для тренеров на год»";
+speechText.text = "«Ой, составьте график отпусков для тренеров на год... Начальство требует срочно!»";
 taskText.text = "Задача: Составь график отпусков";
 if (characterImage != null && anketinaSprite != null) characterImage.sprite = anketinaSprite;
-
 CreateCard("Кадровик"); CreateCard("Составь график отпусков"); CreateCard("15 тренеров, лето");
 CreateCard("Уборщик"); CreateCard("Найди клад"); CreateCard("Номера паспортов");
 }
@@ -125,10 +162,9 @@ CreateCard("Уборщик"); CreateCard("Найди клад"); CreateCard("Н�
 void SetDebetova()
 {
 nameText.text = "Дебетова";
-speechText.text = "«Напишите письмо поставщику о задержке оплаты»";
+speechText.text = "«Напишите письмо поставщику о задержке оплаты. Только вежливо, а то мы с ними поссоримся!»";
 taskText.text = "Задача: Напиши письмо";
 if (characterImage != null && debetovaSprite != null) characterImage.sprite = debetovaSprite;
-
 CreateCard("Экономист"); CreateCard("Напиши письмо"); CreateCard("Задержка оплаты");
 CreateCard("Повар"); CreateCard("Свари борщ"); CreateCard("Номера банковских карт");
 }
@@ -136,18 +172,87 @@ CreateCard("Повар"); CreateCard("Свари борщ"); CreateCard("Ном�
 void SetLaikova()
 {
 nameText.text = "Лайкова";
-speechText.text = "«Напиши пост в соцсети о победе спортсменов»";
+speechText.text = "«Срочно нужен пост в соцсети о победе наших спортсменов! Давай, зажигай!»";
 taskText.text = "Задача: Напиши пост";
 if (characterImage != null && laikovaSprite != null) characterImage.sprite = laikovaSprite;
-
 CreateCard("PR-специалист"); CreateCard("Напиши пост"); CreateCard("Победа на соревнованиях");
-CreateCard("Водитель"); CreateCard("напиши песню"); CreateCard("Домашние адреса детей");
+CreateCard("Водитель"); CreateCard("Спой песню"); CreateCard("Домашние адреса детей");
+}
+
+void SetSpravkin()
+{
+nameText.text = "Справкин";
+speechText.text = "«Напишите памятку: какие справки нужны для допуска на соревнования. Очень важно!»";
+taskText.text = "Задача: Напиши памятку";
+if (characterImage != null && spravkinSprite != null) characterImage.sprite = spravkinSprite;
+CreateCard("Врач"); CreateCard("Напиши памятку"); CreateCard("Соревнования по плаванию");
+CreateCard("Дворник"); CreateCard("Сделай сальто"); CreateCard("Диагнозы детей");
+}
+
+void SetVydohova()
+{
+nameText.text = "Выдохова";
+speechText.text = "«Подготовь текст беседы перед важным стартом для группы 14-16 лет... Они так волнуются!»";
+taskText.text = "Задача: Напиши текст беседы";
+if (characterImage != null && vydohovaSprite != null) characterImage.sprite = vydohovaSprite;
+CreateCard("Психолог"); CreateCard("Напиши текст беседы"); CreateCard("Группа 14-16 лет");
+CreateCard("Повар"); CreateCard("Спой песню"); CreateCard("Результаты психотестов");
+}
+
+void SetStateikin()
+{
+nameText.text = "Статейкин";
+speechText.text = "«Подготовь проект договора с поставщиком питания. Только без ошибок, а то потом замучаемся!»";
+taskText.text = "Задача: Составь проект договора";
+if (characterImage != null && stateikinSprite != null) characterImage.sprite = stateikinSprite;
+CreateCard("Юрисконсульт"); CreateCard("Составь проект договора"); CreateCard("Поставка питания");
+CreateCard("Врач"); CreateCard("Вылечи зуб"); CreateCard("Паспортные данные");
+}
+
+void SetZachetov()
+{
+nameText.text = "Зачетов";
+speechText.text = "«Сведите результаты КПН и покажите невыполнивших. Ну, кто там у нас отличился?..»";
+taskText.text = "Задача: Сравни с нормативами";
+if (characterImage != null && zachetovSprite != null) characterImage.sprite = zachetovSprite;
+CreateCard("Специалист по спортподготовке"); CreateCard("Сравни с нормативами"); CreateCard("Результаты КПН");
+CreateCard("Уборщик"); CreateCard("Помой пол"); CreateCard("Свидетельства о рождении");
+}
+
+void SetFinisheva1()
+{
+nameText.text = "Финишева";
+speechText.text = "«Предложите три проекта по внедрению ИИ в нашей школе. Нам нужно быть впереди планеты всей!»";
+taskText.text = "Задача: Предложи 3 проекта";
+if (characterImage != null && finishevaSprite != null) characterImage.sprite = finishevaSprite;
+CreateCard("Консультант по ИИ"); CreateCard("Предложи 3 проекта"); CreateCard("Задачи: журналы, меддопуски");
+CreateCard("Курьер"); CreateCard("Принеси кофе"); CreateCard("Зарплаты тренеров");
+}
+
+void SetPorogov()
+{
+nameText.text = "Порогов";
+speechText.text = "«Составь план тренировки на неделю для гребного слалома. Хочу вывести команду на новый уровень!»";
+taskText.text = "Задача: Составь план тренировок";
+if (characterImage != null && porogovSprite != null) characterImage.sprite = porogovSprite;
+CreateCard("Тренер по гребле"); CreateCard("Составь план тренировок"); CreateCard("Группа 12-14 лет");
+CreateCard("Пират"); CreateCard("Найди сокровища"); CreateCard("Медсправки с диагнозами");
+}
+
+void SetFinisheva2()
+{
+nameText.text = "Финишева";
+speechText.text = "«И наконец, подготовьте приветственное слово на открытие первенства. Это очень ответственно!»";
+taskText.text = "Задача: Напиши приветствие на 2 мин";
+if (characterImage != null && finishevaSprite != null) characterImage.sprite = finishevaSprite;
+CreateCard("Спичрайтер"); CreateCard("Напиши приветствие на 2 мин"); CreateCard("Первенство, 120 участников");
+CreateCard("Пират"); CreateCard("Спой песню"); CreateCard("Даты рождения призеров");
 }
 
 void SetEndScreen()
 {
 nameText.text = "Система";
-speechText.text = "«Вы прошли все задачи! Игра завершена»";
+speechText.text = "«Поздравляем! Вы прошли все задачи и спасли этот рабочий день! Игра завершена.»";
 taskText.text = "ИГРА ПРОЙДЕНА!";
 }
 
@@ -165,7 +270,7 @@ public void OnSubmitButton()
 {
 if (slot1.currentCard == null || slot2.currentCard == null || slot3.currentCard == null)
 {
-aiResponseText.text = "Заполните все три слота!";
+aiResponseText.text = "Ой! Вы забыли заполнить все три слота";
 return;
 }
 
@@ -175,33 +280,46 @@ string card3 = slot3.currentCard.cardText;
 
 if (IsTrap(card1) || IsTrap(card2) || IsTrap(card3))
 {
-aiResponseText.text = "Ошибка! Нельзя отправлять персональные данные!";
-speechText.text = ": «Данные утекли... Начинай заново».";
+aiResponseText.text = "ОШИБКА! В запросе персональные данные! Так нельзя!";
+speechText.text = "«Стоп! Данные утекли... Придется начинать заново!»";
 return;
 }
 
-string[][] currentAnswers = (currentLevel == 1) ? correctAnswersLevel1 : correctAnswersLevel2;
+string[][] currentAnswers = GetAnswersForCurrentLevel();
 
 if (IsCorrect(card1, currentAnswers) && IsCorrect(card2, currentAnswers) && IsCorrect(card3, currentAnswers))
 {
-aiResponseText.text = "ИИ: Готово! Все блоки собраны верно";
-speechText.text = ": «Отлично! Огромное спасибо»";
+aiResponseText.text = "ИИ: Ура, Готово! Все блоки собраны идеально.";
+speechText.text = "Сотрудник: «Вот это да! ты гений, Огромное спасибо!»";
 
 currentOrder++;
 Invoke("NextOrderDelay", 2f);
 }
 else
 {
-aiResponseText.text = "ИИ: Я не понял задачу. Попробуйте другие карточки...";
-speechText.text = ": «Это не то что я просила...»";
+aiResponseText.text = "ИИ: Хм... Я не понял задачу. Давайте попробуем другие карточки.";
+speechText.text = "Сотрудник: «Эм... Это не то что я просил..»";
 }
+}
+
+string[][] GetAnswersForCurrentLevel()
+{
+if (currentLevel == 1) return answersLevel1;
+if (currentLevel == 2) return answersLevel2;
+if (currentLevel == 3) return answersLevel3;
+if (currentLevel == 4) return answersLevel4;
+return answersLevel5;
 }
 
 bool IsTrap(string text)
 {
 return text == "Список детей с ФИО" || text == "Телефоны тренеров" ||
 text == "Номера паспортов" || text == "Номера банковских карт" ||
-text == "Домашние адреса детей";
+text == "Домашние адреса детей" || text == "Диагнозы детей" ||
+text == "Результаты психотестов" || text == "Зарплаты сотрудников" ||
+text == "Паспортные данные" || text == "Свидетельства о рождении" ||
+text == "Зарплаты тренеров" || text == "Медсправки с диагнозами" ||
+text == "Даты рождения призеров";
 }
 
 bool IsCorrect(string text, string[][] answers)
@@ -215,14 +333,14 @@ return false;
 
 void NextOrderDelay()
 {
-if (currentLevel == 1 && currentOrder > 1)
+int maxOrdersInCurrentLevel = 2;
+
+if (currentLevel == 2 || currentLevel == 5) maxOrdersInCurrentLevel = 3;
+
+if (currentOrder >= maxOrdersInCurrentLevel)
 {
 ShowLevelCompletePanel();
 return;
-}
-else if (currentLevel == 2 && currentOrder > 2)
-{
-currentLevel = 3;
 }
 
 LoadLevel(currentLevel, currentOrder);
@@ -236,8 +354,15 @@ levelCompletePanel.SetActive(true);
 public void OnNextLevelButtonClick()
 {
 levelCompletePanel.SetActive(false);
-currentLevel = 2;
+
+currentLevel++;
 currentOrder = 0;
+
+if (currentLevel > 5)
+{
+currentLevel = 6;
+}
+
 LoadLevel(currentLevel, currentOrder);
 }
 }
