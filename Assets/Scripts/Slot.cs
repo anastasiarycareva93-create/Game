@@ -4,6 +4,15 @@ using UnityEngine.EventSystems;
 public class Slot : MonoBehaviour, IDropHandler
 {
 public Card currentCard;
+public Transform canvasTransform;
+
+void Start()
+{
+if (canvasTransform == null)
+{
+canvasTransform = GetComponentInParent<Canvas>().transform;
+}
+}
 
 public void OnDrop(PointerEventData eventData)
 {
@@ -13,13 +22,14 @@ if (droppedCard != null)
 {
 if (currentCard != null)
 {
-currentCard.transform.SetParent(GameManager.instance.cardsPanel);
+currentCard.transform.SetParent(currentCard.homePanel);
 currentCard.transform.position = currentCard.startPosition;
 }
 
 currentCard = droppedCard;
-currentCard.transform.SetParent(transform);
-currentCard.GetComponent<RectTransform>().anchoredPosition = Vector3.zero;
+
+droppedCard.transform.SetParent(canvasTransform);
+droppedCard.transform.position = transform.position;
 }
 }
 }

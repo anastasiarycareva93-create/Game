@@ -319,7 +319,7 @@ MonoBehaviour:
   m_VertexBufferAutoSizeReduction: 0
   m_useMaxVisibleDescender: 1
   m_pageToDisplay: 1
-  m_margin: {x: -39.19039, y: -7.6049623, z: 55.96385, w: -64.962425}
+  m_margin: {x: -39.19039, y: -29.615911, z: 55.96385, w: -64.962425}
   m_isUsingLegacyAnimationComponent: 0
   m_isVolumetricText: 0
   m_hasFontAssetChanged: 0
@@ -792,7 +792,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 518.30005, y: -158}
+  m_AnchoredPosition: {x: 518.30005, y: -85}
   m_SizeDelta: {x: 798.46, y: 106.59}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &524641587
@@ -808,6 +808,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Slot
   currentCard: {fileID: 0}
+  canvasTransform: {fileID: 0}
 --- !u!114 &524641588
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1482,7 +1483,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -241, y: -68}
+  m_AnchoredPosition: {x: -241, y: -22}
   m_SizeDelta: {x: 480.55, y: 119.93}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &997859789
@@ -1619,7 +1620,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 519.73, y: -303}
+  m_AnchoredPosition: {x: 519.73, y: -288}
   m_SizeDelta: {x: 824.84, y: 119.93}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1038978513
@@ -1708,7 +1709,7 @@ MonoBehaviour:
   m_VertexBufferAutoSizeReduction: 0
   m_useMaxVisibleDescender: 1
   m_pageToDisplay: 1
-  m_margin: {x: 0, y: 0, z: -1.0930785, w: -2.9596367}
+  m_margin: {x: 0, y: 0, z: -1.0930785, w: -35.97604}
   m_isUsingLegacyAnimationComponent: 0
   m_isVolumetricText: 0
   m_hasFontAssetChanged: 0
@@ -1756,8 +1757,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -236.51, y: -165.06}
-  m_SizeDelta: {x: 500.97, y: 223.22}
+  m_AnchoredPosition: {x: -236.51, y: -151.85}
+  m_SizeDelta: {x: 500.97, y: 249.63}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1287649324
 MonoBehaviour:
@@ -2067,7 +2068,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 518.30005, y: 244}
+  m_AnchoredPosition: {x: 518.30005, y: 270}
   m_SizeDelta: {x: 798.46, y: 106.59}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1631434958
@@ -2083,6 +2084,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Slot
   currentCard: {fileID: 0}
+  canvasTransform: {fileID: 0}
 --- !u!114 &1631434959
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2156,7 +2158,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 518.29004, y: 37}
+  m_AnchoredPosition: {x: 518.29004, y: 92}
   m_SizeDelta: {x: 798.48, y: 104.7}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1762356937
@@ -2172,6 +2174,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Slot
   currentCard: {fileID: 0}
+  canvasTransform: {fileID: 0}
 --- !u!114 &1762356938
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2595,8 +2598,8 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 10905, guid: 0000000000000000f000000000000000, type: 0}
-  m_Type: 1
+  m_Sprite: {fileID: -5859820767248136720, guid: f3eb53f2ef0df7b4e92a96446a103acd, type: 3}
+  m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
   m_FillMethod: 4

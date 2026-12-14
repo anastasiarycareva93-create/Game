@@ -7,6 +7,8 @@ public class Card : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndDragHand
 public string cardText;
 public Vector3 startPosition;
 
+public Transform homePanel;
+
 private CanvasGroup canvasGroup;
 
 void Start()
@@ -22,6 +24,8 @@ public void OnBeginDrag(PointerEventData eventData)
 {
 canvasGroup.blocksRaycasts = false;
 startPosition = transform.position;
+
+transform.SetAsLastSibling();
 }
 
 public void OnDrag(PointerEventData eventData)
@@ -32,11 +36,27 @@ transform.position = eventData.position;
 public void OnEndDrag(PointerEventData eventData)
 {
 canvasGroup.blocksRaycasts = true;
-if (transform.parent.GetComponent<HorizontalLayoutGroup>() != null)
+
+Slot[] slots = FindObjectsByType<Slot>(FindObjectsSortMode.None);
+bool foundSlot = false;
+
+foreach (Slot slot in slots)
+{
+if (Vector3.Distance(transform.position, slot.transform.position) < 100f)
+{
+foundSlot = true;
+break;
+}
+}
+
+if (!foundSlot)
 {
 transform.position = startPosition;
 
-transform.parent.GetComponent<HorizontalLayoutGroup>().SetLayoutHorizontal();
+if (homePanel.GetComponent<HorizontalLayoutGroup>() != null)
+{
+homePanel.GetComponent<HorizontalLayoutGroup>().SetLayoutHorizontal();
+}
 }
 }
 }
