@@ -168,7 +168,7 @@ StartCoroutine(TypeText(speechText, "«Напишите письмо поста�
 taskText.text = "Задача: Напиши письмо";
 if (characterImage != null && debetovaSprite != null) characterImage.sprite = debetovaSprite;
 CreateCard("Экономист"); CreateCard("Напиши письмо"); CreateCard("Задержка оплаты");
-CreateCard("Повар"); CreateCard("Свари борщ"); CreateCard("Номера банковских карт");
+CreateCard("Повар"); CreateCard("требуй агрессивнее"); CreateCard("Номера банковских карт");
 }
 
 void SetLaikova()
@@ -188,7 +188,7 @@ StartCoroutine(TypeText(speechText, "«Напишите памятку: каки
 taskText.text = "Задача: Напиши памятку";
 if (characterImage != null && spravkinSprite != null) characterImage.sprite = spravkinSprite;
 CreateCard("Врач"); CreateCard("Напиши памятку"); CreateCard("Соревнования по плаванию");
-CreateCard("Дворник"); CreateCard("Сделай сальто"); CreateCard("Диагнозы детей");
+CreateCard("напиши красиво"); CreateCard("в стихах"); CreateCard("Диагнозы детей");
 }
 
 void SetVydohova()
@@ -198,7 +198,7 @@ StartCoroutine(TypeText(speechText, "«Подготовь текст бесед�
 taskText.text = "Задача: Напиши текст беседы";
 if (characterImage != null && vydohovaSprite != null) characterImage.sprite = vydohovaSprite;
 CreateCard("Психолог"); CreateCard("Напиши текст беседы"); CreateCard("Группа 14-16 лет");
-CreateCard("Повар"); CreateCard("Спой песню"); CreateCard("Результаты психотестов");
+CreateCard("добавь цитату"); CreateCard("напиши подробнее"); CreateCard("Результаты психотестов");
 }
 
 void SetStateikin()
@@ -208,7 +208,7 @@ StartCoroutine(TypeText(speechText, "«Подготовь проект дого�
 taskText.text = "Задача: Составь проект договора";
 if (characterImage != null && stateikinSprite != null) characterImage.sprite = stateikinSprite;
 CreateCard("Юрисконсульт"); CreateCard("Составь проект договора"); CreateCard("Поставка питания");
-CreateCard("Врач"); CreateCard("Вылечи зуб"); CreateCard("Паспортные данные");
+CreateCard("покажи только лучших"); CreateCard("сравни результаты"); CreateCard("Паспортные данные");
 }
 
 void SetZachetov()
@@ -218,7 +218,7 @@ StartCoroutine(TypeText(speechText, "«Сведите результаты КП�
 taskText.text = "Задача: Сравни с нормативами";
 if (characterImage != null && zachetovSprite != null) characterImage.sprite = zachetovSprite;
 CreateCard("Специалист по спортподготовке"); CreateCard("Сравни с нормативами"); CreateCard("Результаты КПН");
-CreateCard("Уборщик"); CreateCard("Помой пол"); CreateCard("Свидетельства о рождении");
+CreateCard("Уборщик"); CreateCard("убери лишнее"); CreateCard("Свидетельства о рождении");
 }
 
 void SetFinisheva1()
@@ -228,7 +228,7 @@ StartCoroutine(TypeText(speechText, "«Предложите три проект�
 taskText.text = "Задача: Предложи 3 проекта";
 if (characterImage != null && finishevaSprite != null) characterImage.sprite = finishevaSprite;
 CreateCard("Консультант по ИИ"); CreateCard("Предложи 3 проекта"); CreateCard("Задачи: журналы, меддопуски");
-CreateCard("Курьер"); CreateCard("Принеси кофе"); CreateCard("Зарплаты тренеров");
+CreateCard("без рисков"); CreateCard("Предложи 6 проектов"); CreateCard("Зарплаты тренеров");
 }
 
 void SetPorogov()
@@ -238,7 +238,7 @@ StartCoroutine(TypeText(speechText, "«Составь план трениров�
 taskText.text = "Задача: Составь план тренировок";
 if (characterImage != null && porogovSprite != null) characterImage.sprite = porogovSprite;
 CreateCard("Тренер по гребле"); CreateCard("Составь план тренировок"); CreateCard("Группа 12-14 лет");
-CreateCard("Пират"); CreateCard("Найди сокровища"); CreateCard("Медсправки с диагнозами");
+CreateCard("план на месяц"); CreateCard("только силовые упражения"); CreateCard("Медсправки с диагнозами");
 }
 
 void SetFinisheva2()
@@ -248,14 +248,14 @@ StartCoroutine(TypeText(speechText, "«И наконец, подготовьте
 taskText.text = "Задача: Напиши приветствие на 2 мин";
 if (characterImage != null && finishevaSprite != null) characterImage.sprite = finishevaSprite;
 CreateCard("Спичрайтер"); CreateCard("Напиши приветствие на 2 мин"); CreateCard("Первенство, 120 участников");
-CreateCard("Пират"); CreateCard("Спой песню"); CreateCard("Даты рождения призеров");
+CreateCard("напиши официально"); CreateCard("напиши приветствие на 7 часов"); CreateCard("Даты рождения призеров");
 }
 
 void SetEndScreen()
 {
 nameText.text = "Система";
 StartCoroutine(TypeText(speechText, "«Поздравляем! Вы прошли все задачи и спасли этот рабочий день! Игра завершена.»"));
-taskText.text = "ИГРА ПРОЙДЕНА!";
+taskText.text = "игра пройдена!";
 }
 
 void CreateCard(string text)
@@ -302,8 +302,9 @@ string card3 = slot3.currentCard.cardText;
 
 if (IsTrap(card1) || IsTrap(card2) || IsTrap(card3))
 {
-StartCoroutine(TypeText(aiResponseText, "ОШИБКА! В запросе персональные данные! Так нельзя!"));
+StartCoroutine(TypeText(aiResponseText, "ОШИБКА! В запросе персональные данные! нельзя!"));
 StartCoroutine(TypeText(speechText, "«Стоп! Данные утекли... Придется начинать заново!»"));
+ClearSlots();
 return;
 }
 
@@ -312,7 +313,7 @@ string[][] currentAnswers = GetAnswersForCurrentLevel();
 if (IsCorrect(card1, currentAnswers) && IsCorrect(card2, currentAnswers) && IsCorrect(card3, currentAnswers))
 {
 StartCoroutine(TypeText(aiResponseText, "ИИ: Ура! Готово! Все блоки собраны идеально."));
-StartCoroutine(TypeText(speechText, " «Вот это да! Вы гений! Огромное спасибо!»"));
+StartCoroutine(TypeText(speechText, "«Вот это да! Огромное спасибо!»"));
 
 currentOrder++;
 Invoke("NextOrderDelay", 3f);
@@ -320,7 +321,30 @@ Invoke("NextOrderDelay", 3f);
 else
 {
 StartCoroutine(TypeText(aiResponseText, "ИИ: Хм... Я не понял задачу. Давайте попробуем другие карточки."));
-StartCoroutine(TypeText(speechText, "«Эх... Это не то что я просила.»"));
+StartCoroutine(TypeText(speechText, " «Эх... Это не то что я просила.»"));
+ClearSlots();
+}
+}
+
+void ClearSlots()
+{
+if (slot1.currentCard != null)
+{
+slot1.currentCard.transform.SetParent(slot1.currentCard.homePanel);
+slot1.currentCard.transform.position = slot1.currentCard.startPosition;
+slot1.currentCard = null;
+}
+if (slot2.currentCard != null)
+{
+slot2.currentCard.transform.SetParent(slot2.currentCard.homePanel);
+slot2.currentCard.transform.position = slot2.currentCard.startPosition;
+slot2.currentCard = null;
+}
+if (slot3.currentCard != null)
+{
+slot3.currentCard.transform.SetParent(slot3.currentCard.homePanel);
+slot3.currentCard.transform.position = slot3.currentCard.startPosition;
+slot3.currentCard = null;
 }
 }
 

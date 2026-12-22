@@ -25,6 +25,11 @@ public void OnBeginDrag(PointerEventData eventData)
 canvasGroup.blocksRaycasts = false;
 startPosition = transform.position;
 
+if (homePanel != null && transform.parent != homePanel)
+{
+transform.SetParent(homePanel);
+}
+
 transform.SetAsLastSibling();
 }
 
@@ -51,7 +56,8 @@ break;
 
 if (!foundSlot)
 {
-transform.position = startPosition;
+transform.SetParent(homePanel);
+transform.localPosition = startPosition;
 
 if (homePanel.GetComponent<HorizontalLayoutGroup>() != null)
 {
